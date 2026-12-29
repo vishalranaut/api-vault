@@ -9,3 +9,7 @@ Start on Home and activate Explore Web APIs by keyboard. Check that the sidebar 
 ## Slow provider list
 
 Delay the API list response in a local mock. Check for a loading indicator until the response arrives and confirm that it clears afterward.
+
+## Provider selection
+
+Return two distinct providers. Select the second and verify that the detail view belongs to that provider. Use Back and reopen the list.
