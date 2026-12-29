@@ -5,3 +5,7 @@ See [README.md](./README.md) for project context. Use a local test environment a
 ## Opening the API list
 
 Start on Home and activate Explore Web APIs by keyboard. Check that the sidebar becomes visible and its contents can be reached without a mouse.
+
+## Slow provider list
+
+Delay the API list response in a local mock. Check for a loading indicator until the response arrives and confirm that it clears afterward.
