@@ -1,0 +1,7 @@
+# api-vault regression checks
+
+See [README.md](./README.md) for project context. Use a local test environment and disposable data. These manual scenarios describe expected behavior. Record any mismatch with the revision and the smallest input that reproduces it.
+
+## Opening the API list
+
+Start on Home and activate Explore Web APIs by keyboard. Check that the sidebar becomes visible and its contents can be reached without a mouse.
