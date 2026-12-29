@@ -13,3 +13,7 @@ Delay the API list response in a local mock. Check for a loading indicator until
 ## Provider selection
 
 Return two distinct providers. Select the second and verify that the detail view belongs to that provider. Use Back and reopen the list.
+
+## Failed API request
+
+Make the mock return HTTP 500. Verify that the page leaves the loading state and shows a readable error without exposing request credentials.
