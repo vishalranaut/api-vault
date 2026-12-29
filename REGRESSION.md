@@ -17,3 +17,7 @@ Return two distinct providers. Select the second and verify that the detail view
 ## Failed API request
 
 Make the mock return HTTP 500. Verify that the page leaves the loading state and shows a readable error without exposing request credentials.
+
+## Repeat navigation
+
+Open and close the sidebar three times with the same mock data. Expect a single panel and one entry per provider on the final open.
