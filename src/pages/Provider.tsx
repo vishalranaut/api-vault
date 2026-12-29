@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import useSidebar from "../hooks/useSidebar";
@@ -12,7 +12,7 @@ interface Contact {
 }
 
 interface ApiInfo {
-  contact: Contact;
+  contact?: Contact;
   description: string;
   title: string;
   version: string;
@@ -50,32 +50,32 @@ const Provider: React.FC = () => {
     handleSidebarOpen,
     handleSidebarClose,
   } = useSidebar();
-  const [ProviderData, setProviderData] = useState<ProviderData | null>(null);
-  const providerDataRef = useRef<ProviderData | null>(null);
-
-  const handleProvider = async () => {
-    if (!provider) return;
-
-    try {
-      const response = await apiClient.get(`/${provider}.json`);
-
-      setProviderData(response.data);
-      providerDataRef.current = response.data;
-    } catch (err) {}
-  };
+  const [data, setData] = useState<ProviderData | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (provider) {
-      handleProvider();
-    }
+    let active = true;
+    setData(null);
+    setFailed(false);
+    if (!provider) return;
+    apiClient.get(`/${encodeURIComponent(provider)}.json`).then(
+      response => {
+        if (active) setData(response.data);
+      },
+      () => {
+        if (active) setFailed(true);
+      },
+    );
+    return () => {
+      active = false;
+    };
   }, [provider]);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-900 text-white p-4">
-      {providerDataRef.current?.apis ? (
+      {data?.apis ? (
         <div className="mt-6 space-y-4">
-          {Object.keys(providerDataRef.current.apis).map((key) => {
-            const api = providerDataRef.current!.apis[key];
+          {Object.entries(data.apis).map(([key, api]) => {
             return (
               <div
                 key={key}
@@ -106,7 +106,7 @@ const Provider: React.FC = () => {
                     View Swagger UI
                   </a>
                 </p>
-                <div className="mt-4">
+                {api.info.contact && <div className="mt-4">
                   <h3 className="text-lg font-semibold mt-4">Contact</h3>
                   <p className="mt-2 text-gray-200">
                     <span className="mr-2 font-semibold">Name:</span>{" "}
@@ -145,13 +145,15 @@ const Provider: React.FC = () => {
                       </a>
                     </p>
                   )}
-                </div>
+                </div>}
               </div>
             );
           })}
         </div>
       ) : (
-        <p className="mt-4 text-red-500">No API data available.</p>
+        <p className="mt-4">
+          {failed ? "Failed to load provider." : provider && !data ? "Loading provider..." : "No API data available."}
+        </p>
       )}
 
       <div className="mt-8">
