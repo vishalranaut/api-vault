@@ -1,8 +1,9 @@
-import React from "react";
 import Layout from "./components/Layout";
 
-function App() {
-  return <Layout />;
+export default function App() {
+  return (
+    <main id="main-content">
+      <Layout />
+    </main>
+  );
 }
-
-export default App;
