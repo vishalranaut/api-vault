@@ -1,10 +1,6 @@
 import axios from "axios";
 
-const axiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL as string,
-  headers: {
-    "Content-Type": "application/json",
-  },
-});
+// Vite exposes this value to browsers. Only public directory URLs belong here.
+const baseURL = import.meta.env.VITE_API_BASE_URL?.trim() || "https://api.apis.guru/v2";
 
-export default axiosInstance;
+export default axios.create({ baseURL, timeout: 15000 });
